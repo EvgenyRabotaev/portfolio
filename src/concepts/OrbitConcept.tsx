@@ -19,6 +19,7 @@ import {
   FileSpreadsheet,
 } from 'lucide-react';
 import { NextStoreMockup, ClinicMockup, AiDashboardMockup } from '../components/SiteMockups';
+import { CaseId } from '../cases/CaseHeader';
 
 /**
  * Interactive 3D Canvas: Rotating Orbital Neural Sphere + Starfield + Mouse Glow
@@ -247,7 +248,7 @@ const MISSIONS: Record<
   },
 };
 
-export const OrbitConcept: React.FC = () => {
+export const OrbitConcept: React.FC<{ onOpenCase: (id: CaseId) => void }> = ({ onOpenCase }) => {
   const [mission, setMission] = useState<MissionKey>('migration');
   const [sent, setSent] = useState(false);
 
@@ -579,6 +580,7 @@ export const OrbitConcept: React.FC = () => {
         <div className="grid lg:grid-cols-3 gap-6">
           {[
             {
+              caseId: 'store' as CaseId,
               title: 'E-commerce на Next.js',
               category: 'Миграция с 1С-Битрикс',
               desc: 'Перенос тяжёлого каталога на быстрый фронт Next.js: мгновенные фильтры, мобильная адаптивность и высокий PageSpeed.',
@@ -586,6 +588,7 @@ export const OrbitConcept: React.FC = () => {
               mockup: <NextStoreMockup variant="dark" />,
             },
             {
+              caseId: 'clinic' as CaseId,
               title: 'Сайт клиники и онлайн-запись',
               category: 'Редизайн + Конверсия',
               desc: 'Чистый медицинский интерфейс уровня Apple с акцентом на доверие, быструю запись с телефона и ИИ-обработку заявок.',
@@ -593,6 +596,7 @@ export const OrbitConcept: React.FC = () => {
               mockup: <ClinicMockup />,
             },
             {
+              caseId: 'ai' as CaseId,
               title: 'ИИ-конвейер для бизнеса',
               category: 'Автоматизация + Контент',
               desc: 'Ускоренное наполнение каталогов, обработка прайсов и интерактивные модули, которые собирают заявки 24/7.',
@@ -602,7 +606,8 @@ export const OrbitConcept: React.FC = () => {
           ].map((c) => (
             <div
               key={c.title}
-              className="group rounded-3xl bg-[#0A1020]/85 border border-white/12 overflow-hidden flex flex-col hover:border-cyan-300/40 transition-all"
+              onClick={() => onOpenCase(c.caseId)}
+              className="group rounded-3xl bg-[#0A1020]/85 border border-white/12 overflow-hidden flex flex-col hover:border-cyan-300/50 transition-all cursor-pointer"
             >
               <div className="h-60 p-3 bg-gradient-to-b from-white/[0.04] to-transparent border-b border-white/10">
                 <div className="w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-xl group-hover:scale-[1.015] transition-transform duration-300">
@@ -626,9 +631,11 @@ export const OrbitConcept: React.FC = () => {
                       </span>
                     ))}
                   </div>
-                  <div className="flex items-center justify-between text-xs text-slate-400 font-mono">
-                    <span>Клиент / ссылка: —</span>
-                    <span>Метрика: —</span>
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <span className="font-mono text-slate-400">Демо-концепт</span>
+                    <span className="inline-flex items-center gap-1 font-display font-bold text-cyan-300 group-hover:translate-x-0.5 transition-transform">
+                      Открыть живое демо ↗
+                    </span>
                   </div>
                 </div>
               </div>

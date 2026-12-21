@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   Gauge,
 } from 'lucide-react';
-import { LegacyBitrixMockup, NextStoreMockup } from '../components/SiteMockups';
+import { LegacyBitrixMockup, NextStoreMockup, ClinicMockup, AiDashboardMockup } from '../components/SiteMockups';
+import { CaseId } from '../cases/CaseHeader';
 
 /**
  * Interactive Draggable Before / After Comparison Slider (Mouse + Touch)
@@ -192,7 +193,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-export const BentoConcept: React.FC = () => {
+export const BentoConcept: React.FC<{ onOpenCase: (id: CaseId) => void }> = ({ onOpenCase }) => {
   const [activeStep, setActiveStep] = useState(1);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitted, setSubmitted] = useState(false);
@@ -404,6 +405,48 @@ export const BentoConcept: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE DEMO CASES BENTO ROW */}
+      <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-14">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-wider text-indigo-600 font-semibold mb-1">
+              Живые интерактивные кейсы
+            </div>
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">
+              Попробуйте демо прямо сейчас
+            </h2>
+          </div>
+          <span className="text-xs text-slate-500">Нажмите на любую карточку, чтобы протестировать интерфейс</span>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-5">
+          {[
+            { id: 'clinic' as CaseId, tag: 'Медицина · Запись + ИИ', title: 'Aura Dental', mockup: <ClinicMockup /> },
+            { id: 'store' as CaseId, tag: 'E-commerce · Next.js', title: 'Nordic Studio', mockup: <NextStoreMockup variant="light" /> },
+            { id: 'ai' as CaseId, tag: 'Автоматизация · CRM', title: 'AI Engine v2.4', mockup: <AiDashboardMockup /> },
+          ].map((item) => (
+            <div
+              key={item.id}
+              onClick={() => onOpenCase(item.id)}
+              className="group rounded-3xl bg-white border border-slate-200/80 p-4 bento-shadow bento-shadow-hover flex flex-col justify-between cursor-pointer"
+            >
+              <div className="h-52 rounded-2xl overflow-hidden border border-slate-200/80 mb-4">
+                {item.mockup}
+              </div>
+              <div className="flex items-center justify-between px-1">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{item.tag}</div>
+                  <div className="font-display font-extrabold text-base text-slate-950">{item.title}</div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 font-display font-bold text-xs group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                  Открыть живое демо ↗
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

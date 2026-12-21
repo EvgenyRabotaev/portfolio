@@ -14,8 +14,9 @@ import {
   MoveRight,
 } from 'lucide-react';
 import { ClinicMockup, NextStoreMockup, AiDashboardMockup } from '../components/SiteMockups';
+import { CaseId } from '../cases/CaseHeader';
 
-export const StudioConcept: React.FC = () => {
+export const StudioConcept: React.FC<{ onOpenCase: (id: CaseId) => void }> = ({ onOpenCase }) => {
   return (
     <div className="min-h-screen bg-[#09090B] text-[#F4F1EA] relative overflow-x-hidden pb-28">
       {/* Film grain & ambient coral glow */}
@@ -116,7 +117,7 @@ export const StudioConcept: React.FC = () => {
           className="grid lg:grid-cols-12 gap-5 items-stretch"
         >
           {/* Left Mockup: Clinic */}
-          <div className="lg:col-span-4 rounded-2xl bg-[#121216] border border-white/10 p-3.5 flex flex-col justify-between group hover:border-white/25 transition-colors">
+          <div onClick={() => onOpenCase('clinic')} className="lg:col-span-4 rounded-2xl bg-[#121216] border border-white/10 p-3.5 flex flex-col justify-between group hover:border-white/30 transition-colors cursor-pointer">
             <div className="h-[235px] sm:h-[250px] rounded-xl overflow-hidden border border-white/10 shadow-2xl group-hover:-translate-y-1 transition-transform duration-300">
               <ClinicMockup />
             </div>
@@ -125,12 +126,12 @@ export const StudioConcept: React.FC = () => {
                 <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">01 / Медицина и услуги</div>
                 <div className="font-display font-bold text-sm text-[#F4F1EA] mt-0.5">Клиника + онлайн-запись</div>
               </div>
-              <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-zinc-300">99/100</span>
+              <span className="font-display font-bold text-xs text-[#FF4D1C] group-hover:translate-x-0.5 transition-transform">Открыть живое демо ↗</span>
             </div>
           </div>
 
           {/* Center Elevated Mockup: Next.js E-Commerce */}
-          <div className="lg:col-span-4 rounded-2xl bg-gradient-to-b from-[#FF4D1C]/20 via-[#15151A] to-[#121216] border border-[#FF4D1C]/45 p-3.5 flex flex-col justify-between group shadow-[0_24px_70px_-20px_rgba(255,77,28,0.28)]">
+          <div onClick={() => onOpenCase('store')} className="lg:col-span-4 rounded-2xl bg-gradient-to-b from-[#FF4D1C]/20 via-[#15151A] to-[#121216] border border-[#FF4D1C]/45 p-3.5 flex flex-col justify-between group shadow-[0_24px_70px_-20px_rgba(255,77,28,0.28)] cursor-pointer">
             <div className="h-[235px] sm:h-[250px] rounded-xl overflow-hidden border border-white/15 shadow-2xl group-hover:-translate-y-1 transition-transform duration-300">
               <NextStoreMockup variant="dark" />
             </div>
@@ -139,14 +140,12 @@ export const StudioConcept: React.FC = () => {
                 <div className="font-mono text-[10px] uppercase tracking-wider text-[#FF4D1C]">02 / Миграция 1С-Битрикс</div>
                 <div className="font-display font-bold text-sm text-[#F4F1EA] mt-0.5">E-commerce на Next.js</div>
               </div>
-              <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#FF4D1C]/20 text-[#FF8A65] font-semibold">
-                0.28s
-              </span>
+              <span className="font-display font-bold text-xs text-[#FF8A65] group-hover:translate-x-0.5 transition-transform">Открыть живое демо ↗</span>
             </div>
           </div>
 
           {/* Right Mockup: AI Automation */}
-          <div className="lg:col-span-4 rounded-2xl bg-[#121216] border border-white/10 p-3.5 flex flex-col justify-between group hover:border-white/25 transition-colors">
+          <div onClick={() => onOpenCase('ai')} className="lg:col-span-4 rounded-2xl bg-[#121216] border border-white/10 p-3.5 flex flex-col justify-between group hover:border-white/30 transition-colors cursor-pointer">
             <div className="h-[235px] sm:h-[250px] rounded-xl overflow-hidden border border-white/10 shadow-2xl group-hover:-translate-y-1 transition-transform duration-300">
               <AiDashboardMockup />
             </div>
@@ -155,7 +154,7 @@ export const StudioConcept: React.FC = () => {
                 <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">03 / ИИ-автоматизация</div>
                 <div className="font-display font-bold text-sm text-[#F4F1EA] mt-0.5">Каталоги, прайсы и лиды</div>
               </div>
-              <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-white/5 text-zinc-300">×8 AI</span>
+              <span className="font-display font-bold text-xs text-[#FF4D1C] group-hover:translate-x-0.5 transition-transform">Открыть живое демо ↗</span>
             </div>
           </div>
         </motion.div>
