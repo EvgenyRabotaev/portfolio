@@ -287,7 +287,17 @@ export const OrbitConcept: React.FC = () => {
         </a>
       </header>
 
-      {/* HERO SECTION */}
+      <section className="relative z-10 max-w-5xl mx-auto px-6 min-h-[calc(100vh-84px)] flex flex-col items-center justify-center text-center pb-28">
+        <div className="font-mono text-[11px] tracking-[0.3em] uppercase text-cyan-200/60 mb-8">Евгений Работаев · Web × AI</div>
+        <h1 className="font-display font-extrabold text-[44px] sm:text-7xl xl:text-[88px] leading-[1.02] tracking-[-0.04em] text-white">Запускаю ваш бизнес <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">в космос</span> с помощью ИИ</h1>
+        <p className="mt-7 text-lg sm:text-xl text-slate-400 max-w-xl">Сайты и автоматизация — в разы быстрее и выгоднее студий.</p>
+        <div className="mt-10 flex items-center gap-7">
+          <a href="#orbit-contact" className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full font-display font-bold bg-white text-slate-950 shadow-[0_0_40px_rgba(56,189,248,0.35)] hover:shadow-[0_0_60px_rgba(56,189,248,0.55)] transition-all">Обсудить запуск <ArrowRight className="w-4 h-4" /></a>
+          <a href="#orbit-calc" className="hidden sm:inline text-sm text-slate-400 hover:text-white transition-colors">Как это работает</a>
+        </div>
+      </section>
+
+      {/* SECOND SCREEN (former hero) */}
       <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-6 sm:pt-10 pb-16 lg:pb-24">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left column */}
@@ -302,13 +312,9 @@ export const OrbitConcept: React.FC = () => {
               <span>NEXT.JS · ИИ-РАЗРАБОТКА · МИГРАЦИЯ CMS</span>
             </div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl xl:text-[56px] leading-[1.05] tracking-[-0.03em] text-white">
-              Запускаю ваш бизнес{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">
-                в космос
-              </span>{' '}
-              с помощью ИИ
-            </h1>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.03em] text-white">
+              Скорость, которую видно с первой секунды
+            </h2>
 
             <p className="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-xl">
               Создаю сверхбыстрые сайты на Next.js, переношу устаревшие проекты с 1С-Битрикс, OpenCart и WordPress и автоматизирую рутину — в разы быстрее и выгоднее классических веб-студий.

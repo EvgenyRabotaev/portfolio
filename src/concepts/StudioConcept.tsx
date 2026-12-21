@@ -55,7 +55,16 @@ export const StudioConcept: React.FC = () => {
         </div>
       </header>
 
-      {/* HERO EDITORIAL + 3-SCREEN VISUAL SHOWCASE */}
+      <section className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 min-h-[calc(100vh-65px)] flex flex-col justify-center pb-28">
+        <h1 className="font-display font-extrabold text-[46px] sm:text-7xl xl:text-[104px] leading-[0.95] tracking-[-0.045em] text-[#F4F1EA] max-w-6xl">Сайты, которые продают. <span className="text-[#FF4D1C]">В 10× быстрее</span> студий.</h1>
+        <div className="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-8 border-t border-white/10 pt-8">
+          <p className="text-lg text-zinc-400 max-w-md">Next.js и ИИ вместо раздутого штата и месяцев согласований.</p>
+          <a href="#studio-contact" className="self-start inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#FF4D1C] hover:bg-[#ff5f33] text-white font-display font-bold transition-colors">Получить прототип <ArrowUpRight className="w-4 h-4" /></a>
+        </div>
+        <div className="hidden sm:flex items-center gap-3 mt-16 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-600"><span className="w-16 h-px bg-zinc-700" />Листайте</div>
+      </section>
+
+      {/* SHOWCASE SECOND SCREEN */}
       <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-12 pb-16">
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 sm:mb-12">
           <motion.div
@@ -68,10 +77,7 @@ export const StudioConcept: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               <span>Инженерный дизайн · Next.js · ИИ-продакшн</span>
             </div>
-            <h1 className="font-display font-extrabold text-4xl sm:text-6xl xl:text-[66px] leading-[0.98] tracking-[-0.035em] text-[#F4F1EA]">
-              Сайты, которые продают.{' '}
-              <span className="text-[#FF4D1C]">В 10× быстрее</span> студий.
-            </h1>
+            <h2 className="font-display font-extrabold text-3xl sm:text-5xl leading-[0.98] tracking-[-0.035em] text-[#F4F1EA]">Три ниши. <span className="text-[#FF4D1C]">Один уровень</span> исполнения.</h2>
           </motion.div>
 
           <motion.div

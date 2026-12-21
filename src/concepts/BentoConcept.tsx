@@ -237,58 +237,19 @@ export const BentoConcept: React.FC = () => {
         </div>
       </header>
 
-      {/* HERO INTRO */}
-      <section className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-10 pb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-4xl space-y-3.5"
-          >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-xs font-medium text-slate-700 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Next.js · Миграция 1С-Битрикс / OpenCart · ИИ-продакшн</span>
-            </div>
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl xl:text-[44px] leading-[1.08] tracking-[-0.03em] text-slate-950">
-              Запускаю ваш бизнес в космос с помощью{' '}
-              <span className="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 bg-clip-text text-transparent">
-                быстрых сайтов и ИИ
-              </span>
-            </h1>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="flex flex-wrap items-center gap-3 shrink-0"
-          >
-            <a
-              href="#bento-contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-[0_10px_24px_-8px_rgba(79,70,229,0.55)] transition-all"
-            >
-              <span>Получить разбор сайта</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#bento-services"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-900 font-display font-semibold text-sm transition-colors"
-            >
-              <span>Форматы работы</span>
-            </a>
-          </motion.div>
+      <section className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 min-h-[calc(100vh-64px)] flex flex-col items-center justify-center text-center pt-10 pb-28">
+        <h1 className="font-display font-extrabold text-4xl sm:text-6xl leading-[1.05] tracking-[-0.035em] text-slate-950">Быстрые сайты и ИИ <span className="bg-gradient-to-r from-indigo-600 to-cyan-600 bg-clip-text text-transparent">для вашего бизнеса</span></h1>
+        <p className="mt-5 text-lg text-slate-500 max-w-lg">Переношу старые сайты на Next.js — в 10 раз быстрее.</p>
+        <div className="mt-8 flex items-center gap-6">
+          <a href="#bento-contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-display font-bold text-sm transition-colors">Получить разбор сайта <ArrowRight className="w-4 h-4" /></a>
+          <a href="#bento-grid" className="hidden sm:inline text-sm text-slate-500 hover:text-slate-950">Подробнее</a>
         </div>
+        <div className="mt-12 w-full max-w-4xl rounded-3xl bg-white border border-slate-200/80 p-4 sm:p-5 bento-shadow text-left"><BeforeAfterSlider /></div>
       </section>
 
       {/* MAIN ASYMMETRIC BENTO GRID (Zero bullet lists!) */}
       <section id="bento-grid" className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pb-12">
         <div className="grid lg:grid-cols-12 gap-5">
-          {/* BENTO 1 (7 cols): Interactive Draggable Before / After Slider */}
-          <div className="lg:col-span-7 rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 bento-shadow">
-            <BeforeAfterSlider />
-          </div>
-
           {/* BENTO 2 (5 cols): PageSpeed 99/100 Circular SVG Gauges */}
           <div className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 bento-shadow flex flex-col justify-between">
             <div>
@@ -393,7 +354,7 @@ export const BentoConcept: React.FC = () => {
           </div>
 
           {/* BENTO 4 (5 cols): Evgeny's Profile Card + Photo Slot + Stack Badges */}
-          <div className="lg:col-span-5 rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 bento-shadow flex flex-col justify-between">
+          <div className="lg:col-span-12 rounded-3xl bg-white border border-slate-200/80 p-5 sm:p-6 bento-shadow flex flex-col justify-between">
             <div className="flex items-start gap-4 mb-5">
               {/* Stylish photo slot */}
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-slate-100 via-indigo-50 to-sky-100 border border-slate-200/90 flex flex-col items-center justify-center text-center p-2 shrink-0">
